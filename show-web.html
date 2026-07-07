@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Showcase Website</title>
+    
+    <!-- Tailwind CSS CDN for swift, responsive layouts -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <!-- Google Fonts for Bold, Aggressive Headers and Clean Body Text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,900;1,900&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP & ScrollTrigger CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f0ff;
+            --dark-bg: #0b0914;
+        }
+
+        :root {
+            --gold: #e0aa54;
+            --goldtwo: #98702a;
+            --goldthree: #c7a402;
+            --goldfour: #aa8c68;
+            --blue: #a3ced3;
+            --green: #597f3a;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .font-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        /* Hide Scrollbar for clean UI but retain functionality */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Main horizontal container setup */
+        .scroll-container {
+            display: flex;
+            flex-wrap: nowrap;
+            width: 400vw; /* 4 sections = 400vw */
+            height: 100vh;
+            will-change: transform;
+        }
+
+        .panel {
+            width: 100vw;
+            height: 100vh;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .yellow {
+            color: #c7a402;
+        }
+
+        /* Custom neon button pulse */
+        .btn-neon-pink {
+            pointer-events:auto;
+            padding:14px 26px;
+            border-radius:60px;
+            border:1px solid rgba(255,255,255,.18);
+            background:rgba(255,255,255,.05);
+            backdrop-filter:blur(20px);
+            cursor:pointer;
+            transition:.35s;
+            font-weight:700;
+            color:white;
+            text-decoration:none;
+            letter-spacing:1px;
+        }
+
+        .green {
+           color: #597f3a;
+        }
+
+
+        .btn-neon-pink:hover {
+            background:#c7a402;
+            transform:translateY(-3px);
+        }
+        .nav-btn{
+
+        pointer-events:auto;
+
+        padding:14px 26px;
+
+        border-radius:60px;
+
+        border:1px solid rgba(255,255,255,.18);
+
+        background:rgba(255,255,255,.05);
+
+        backdrop-filter:blur(20px);
+
+        cursor:pointer;
+
+        transition:.35s;
+
+        font-weight:700;
+
+        color:white;
+
+        text-decoration:none;
+
+        letter-spacing:1px;
+
+        }
+
+        .nav-btn:hover{
+
+        background:#c7a402;
+
+        transform:translateY(-3px);
+
+        }
+
+
+        /* Plus expand buttons seen on images */
+        .expand-btn {
+            background-color:#c7a402;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease;
+        }
+        .expand-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        /* Subtle overlay shadow to give layers a depth effect as they slide */
+        .panel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(11,9,20,0.4) 0%, rgba(11,9,20,0) 10%, rgba(11,9,20,0) 90%, rgba(11,9,20,0.4) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- FIXED INTERACTIVE UI OVERLAYS -->
+    <header class="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center pointer-events-none">
+        <!-- Back Button -->
+        <a href="launch.html" class="nav-btn">
+        ← Back
+        </a>
+        <!-- Pre Order Button -->
+        <button class="pointer-events-auto btn-neon-pink text-white font-bold px-6 py-3 rounded-md uppercase tracking-wider text-sm cursor-pointer">
+            Pre-Order Now
+        </button>
+    </header>
+
+    <!-- Bottom Progress Tracker -->
+    <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-8 bg-black/50 backdrop-blur-md px-6 py-3 rounded-full border border-white/5">
+        <div class="flex gap-3">
+            <span class="dot w-2.5 h-2.5 rounded-full bg-white transition-all duration-300"></span>
+            <span class="dot w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-300"></span>
+            <span class="dot w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-300"></span>
+            <span class="dot w-2.5 h-2.5 rounded-full bg-white/30 transition-all duration-300"></span>
+        </div>
+        <!-- Global Scroll Progress Line -->
+        <div class="w-32 h-[2px] bg-white/20 relative rounded-full overflow-hidden">
+            <div id="progress-bar" class="absolute top-0 left-0 h-full w-0" style="background-color: #597f3a"></div>
+        </div>
+    </div>
+
+
+    <!-- MAIN SCROLLABLE CONTAINER -->
+    <div class="scroll-container">
+
+        <!-- PANEL 3: MULTI-IMAGE CARDS GALLERY -->
+        <section class="panel flex items-center justify-between px-12 md:px-24 bg-[#110d21]">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <!-- Card 1 -->
+                <div class="relative rounded-xl overflow-hidden group aspect-[3/4] bg-cover bg-center shadow-2xl" style="background-image: url('Images/scroll-images/Web/web-1.png');">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <button class="expand-btn absolute bottom-6 right-6 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                </div>
+                <!-- Card 2 (Center Text) -->
+                <div class="flex flex-col justify-center text-center px-4">
+                    <span class="text-xs font-bold tracking-[0.3em] uppercase mb-3 text-cyan-400 yellow">Looks</span>
+                    <h2 class="font-heading text-4xl md:text-5xl mb-4 leading-none">Explore Our Ancient Website</h2>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Designed with a modern and responsive layout, this website showcases our Ancient Egypt project through interactive sections, creative visuals, and smooth navigation. 
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="relative rounded-xl overflow-hidden group aspect-[3/4] bg-cover bg-center shadow-2xl" style="background-image: url('Images/scroll-images/Web/web-2.png');">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    <button class="expand-btn absolute bottom-6 right-6 cursor-pointer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL 4: FULL-BLEED BREAKOUT -->
+        <section class="panel relative flex items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1542204172-e7052809a53c?auto=format&fit=crop&w=1800&q=80');">
+            <!-- Vignette overlay -->
+            <div class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+            
+            <div class="relative z-20 text-center max-w-2xl px-6">
+                <h2 class="font-heading text-5xl md:text-8xl mb-6 tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-400">
+                    animation
+                    Graphic Design
+                    Web Developer
+                </h2>
+                <p class="text-gray-300 text-lg mb-8 max-w-md mx-auto">
+                The website features Pharaoh Rameses, the royal throne room, the book cover launch, and promotional designs through a modern and engaging layout.
+                </p>
+                <button class="btn-neon-pink text-white font-heading px-8 py-4 rounded-md tracking-widest text-base cursor-pointer">
+                    Discover Now
+                </button>
+            </div>
+        </section>
+                <!-- PANEL 1: HERO / WELCOME -->
+        <section class="panel grid grid-cols-1 md:grid-cols-12 bg-[#0b0914]">
+            <!-- Left Image Stack -->
+            <div class="md:col-span-5 relative h-full bg-cover bg-center" style="background-image: url('Images/scroll-images/Web/web-3.png');">
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#0b0914]/90 md:to-transparent"></div>
+                <!-- Absolute badge mimicking video artwork aspect -->
+                <div class="absolute bottom-12 left-12 border-l-4 border-[yellow] pl-4">
+                    <p class="text-xs uppercase tracking-widest text-cyan-400 font-bold mb-1 yellow">Ancient Egypt Website</p>
+                    <h3 class="font-heading text-2xl text-white">View More</h3>
+                </div>
+            </div>
+            <!-- Right Typography Content -->
+            <div class="md:col-span-7 flex flex-col justify-center px-12 md:px-24 bg-gradient-to-br from-[#120e24] to-[#0b0914] relative">
+                <span class="text-xs font-bold tracking-[0.3em] uppercase mb-4 text-cyan-400 yellow">SOFTWARE DEVELOPER</span>
+                <h1 class="font-heading text-5xl md:text-7xl mb-6 leading-none text-white">
+                    ANCIENT <br>WEBSITE <br><span class="green text-transparent bg-clip-text bg-gradient-to-r from-[#597f3a] to-[#ff7700]" style="text-shadow: 0 0 40px rgba(0, 0, 0, 0.2)"></span>
+                </h1>
+                <p class="text-gray-400 text-lg leading-relaxed max-w-xl">
+                    Charles Maswanganyi developed this website as the digital home of our Ancient Egypt project. Using modern UX UI Design Skill from NEMISA and interactive features.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT: GSAP SCROLL MECHANICS -->
+    <script>
+        // Register the ScrollTrigger plugin with GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        const container = document.querySelector(".scroll-container");
+        const panels = gsap.utils.toArray(".panel");
+        const dots = gsap.utils.toArray(".dot");
+
+        // Calculate the total horizontal width to slide
+        // (Number of total panels - 1) * 100vw
+        const totalHorizontalScroll = (panels.length - 1) * window.innerWidth;
+
+        // Core Horizontal Scroll animation timeline
+        let scrollTween = gsap.to(container, {
+            x: () => -totalHorizontalScroll,
+            ease: "none", // Critical for smooth layout binding to direct scroll position
+            scrollTrigger: {
+                trigger: ".scroll-container",
+                pin: true,        // Pins the container viewport vertically
+                scrub: 1,         // Smooth link interaction time to scrollwheel (1 = 1 second delay catch up)
+                end: () => "+=" + totalHorizontalScroll, // Dictates overall scroll depth distance
+                invalidateOnRefresh: true, // Auto recalculates if user resizes browser window
+                
+                // Track dynamic triggers for dot indicators and global progress lines
+                onUpdate: (self) => {
+                    // Update global linear progress line
+                    gsap.to("#progress-bar", { width: `${self.progress * 100}%`, duration: 0.1 });
+                    
+                    // Determine current Active slide block
+                    const activeIndex = Math.round(self.progress * (panels.length - 1));
+                    dots.forEach((dot, idx) => {
+                        if(idx === activeIndex) {
+                            gsap.to(dot, { backgroundColor: "#597f3a", scale: 1.2, alpha: 1, duration: 0.2 });
+                        } else {
+                            gsap.to(dot, { backgroundColor: "#597f3a", scale: 1, alpha: 0.3, duration: 0.2 });
+                        }
+                    });
+                }
+            }
+        });
+
+        // Add subtle parallax depth animations to elements inside the panels as they slide past
+        panels.forEach((panel, i) => {
+            // Target background images or header text to move at distinct speed ratios
+            const bgImage = panel.querySelector('.bg-cover');
+            const headings = panel.querySelector('.font-heading');
+            
+            if (bgImage) {
+                gsap.fromTo(bgImage, 
+                    { backgroundPosition: "30% 50%" }, 
+                    { 
+                        backgroundPosition: "70% 50%", 
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: panel,
+                            containerAnimation: scrollTween, // Essential property hooks inner tracking to parent horizontal animation
+                            start: "left right",
+                            end: "right left",
+                            scrub: true
+                        }
+                    }
+                );
+            }
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
+
+```

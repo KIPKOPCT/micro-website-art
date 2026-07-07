@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launch</title>
+    <link rel="stylesheet" href="about.css">
+        <link rel="stylesheet" 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="index.html"><img src="Images/home/home-click.svg" alt=""></a>
+    </header>
+    <div class="tracer" id="tracer">
+        <div class="dot" id="dot" style="display: none;">
+            <img src="Images/mouse/Mouse.png" alt="">
+        </div>
+    </div>
+
+    <section class="about-container">
+             <div class="sidebar">
+            <a href="launch.html" class="item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Launch</span>
+            </a>
+
+
+            <a href="rameses.html" class="item">
+                <i class="fa-solid fa-crown"></i>
+                <span>Rameses</span>
+            </a>
+
+            <a href="book.html" class="item">
+                <i class="fa-solid fa-scroll"></i>
+                <span>Book</span>
+            </a>
+
+
+            <a href="throne-room.html" class="item">
+                <i class="fa-solid fa-landmark"></i>
+                <span>Throne-room</span>
+            </a>
+
+
+            <a href="poster.html" class="item">
+                <i class="fa-solid fa-image"></i>
+                <span>Poster</span>
+            </a>
+
+
+            <a href="about.html" class="item">
+                <i class="fa-solid fa-book"></i>
+                <span>About</span>
+            </a>
+
+        </div>
+        <div class="about-header">
+            <img src="Images/Sidebar/Lunch.svg" alt="">
+        </div>
+    </section>
+
+    <section class="lauch-cards">
+        <img src="Images/bg-cards/card-1.png" alt="">
+        <div class="lauch-details">
+            <p class="p-one">PROFESSIONAL</p>
+            <h2>2D THRONE ROOM</h2>
+            <p class="p-two">Decorated with lots of detail</p>
+            <div class="laucn-btn">
+                <a href="show-throne.html"><button>See All</button></a>
+            </div>
+
+        </div>
+    </section>
+    <section class="lauch-cards">
+        <img class="cards-2" src="Images/bg-cards/cards-2.png" alt="">
+        <div class="lauch-details">
+            <p class="p-one">PROFESSIONAL</p>
+            <h2>CREATIVE POSES</h2>
+            <p class="p-two">These poses show Pharaoh Rameses in different moods and actions,<br> highlighting his strength, authority, and royal character.</p>
+            <div class="laucn-btn">
+                <a href="show-creative.html"><button>See All</button></a>
+            </div>
+
+        </div>
+    </section>
+    <section class="lauch-cards">
+        <img class="cards-2" src="Images/bg-cards/card-3.png" alt="">
+        <div class="lauch-details">
+            <p class="p-one">PROFESSIONAL</p>
+            <h2>RAMESES POSES</h2>
+            <p class="p-two">Explore a collection of character poses that showcase the power,<br> confidence, and leadership of Pharaoh Rameses.</p>
+            <div class="laucn-btn">
+                <a href="show-pose.html"><button>See All</button></a>
+            </div>
+
+        </div>
+    </section>
+    <section class="discover-more">
+        <div class="discover-details">
+            Explore the <br>Book & <span>Posters</span>
+        </div>
+        <div class="slider">
+        <button class="btn left" onclick="prevCard()">❮</button>
+        <div class="card-container">
+
+            <a href="show-book.html"><div class="card-slider" id="cardSlider">
+                <div class="card">
+                    <img src="Images/book/front.jpg">
+                </div>
+
+                <div class="card">
+                    <img src="Images/book/front.jpg">
+                </div>
+
+                <div class="card">
+                    <img src="Images/book/backO.jpg">
+                </div>
+
+                <div class="card">
+                    <img src="Images/Ancient-img/poster-1.jpg">
+                </div>
+            </div></a>
+
+        </div>
+        <button class="btn right" onclick="nextCard()">❯</button>
+        </div>
+    </section>
+    <section class="lauch-cards black-bg">
+        <img class="cards-2" src="Images/bg-cards/card-4.png" alt="">
+        <div class="lauch-details">
+            <p class="p-one">PROFESSIONAL</p>
+            <h2>INTERACTIVE WEBSITE</h2>
+            <p class="p-two">Experience our Ancient Egypt project </p>
+            <div class="laucn-btn">
+                <a href="show-web.html"><button>See All</button></a>
+            </div>
+
+        </div>
+    </section>
+        <section class="launch-conatiner">
+
+    <!-- Description (about 450 characters) -->
+    <div class="description">
+        <p>
+            Join us as we celebrate the launch of the Encyclopaedia of Ancient Egypt. 
+            This special event will bring together artists, designers, and history lovers 
+            to explore the wonders of Ancient Egypt. We will showcase the beautiful artwork 
+            created for this project, including the character Rameses, the throne room, 
+            the book cover, and the promotional posters. You will also get to meet the 
+            talented team behind this project and see how everything was made. This is a 
+            great chance to learn, ask questions, and celebrate with us. We hope to see 
+            you there for this exciting day!
+        </p>
+    </div>
+
+    <!-- Event Details: Date, Time, Venue -->
+    <div class="event-details">
+
+        <div class="detail-card">
+            <h3>Date</h3>
+            <p>4 July 2026</p>
+        </div>
+
+        <div class="detail-card">
+            <h3>Time</h3>
+            <p>10:00 AM</p>
+        </div>
+
+        <div class="detail-card">
+            <h3>Venue</h3>
+            <p>NEMISA Creative Media Design Studio</p>
+        </div>
+
+    </div>
+
+    <!-- Activities Section -->
+    <div class="activities-section">
+        <h2>Activities</h2>
+        <ul class="activity-list">
+            <li>Book Presentation</li>
+            <li>Design Showcase</li>
+            <li>Team Introduction</li>
+            <li>Project Demonstration</li>
+        </ul>
+    </div>
+
+    <!-- Small note -->
+    <div class="footer-note">
+
+    </div>
+    </section>
+  
+</body>
+<script src="main.js"></script>
+<script>
+    //serivices card
+function goToProject(url) {
+  document.body.style.transition = "opacity 0.5s ease";
+  document.body.style.opacity = 0;
+  setTimeout(() => {
+    window.location.href = url;
+  }, 500);
+}
+
+const slider = document.getElementById("cardSlider");
+
+let index = 0;
+
+const cardWidth = 260;
+
+function nextCard() {
+  if (index < 3) {
+    index++;
+  }
+
+  slider.style.transform = `translateX(-${index * cardWidth}px)`;
+}
+
+function prevCard() {
+  if (index > 0) {
+    index--;
+  }
+
+  slider.style.transform = `translateX(-${index * cardWidth}px)`;
+}
+
+
+
+/**/
+</script>
+</html>

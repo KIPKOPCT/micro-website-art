@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Showcase Book</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<style>
+
+:root {
+--gold: #e0aa54;
+--goldtwo: #98702a;
+--goldthree: #c7a402;
+--goldfour: #aa8c68;
+--blue: #a3ced3;
+--green: #597f3a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#050505;
+overflow-x:hidden;
+color:white;
+
+}
+
+/*==========================
+BACKGROUND
+===========================*/
+
+body::before{
+
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+
+radial-gradient(circle at top left,#597f3a,transparent 35%),
+
+radial-gradient(circle at bottom right,#00d4ff33,transparent 40%),
+
+#050505;
+
+z-index:-2;
+
+}
+
+body::after{
+
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+
+background-image:
+
+linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+
+linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+background-size:60px 60px;
+
+opacity:.15;
+
+z-index:-1;
+
+}
+
+/*==========================
+NAVIGATION
+===========================*/
+
+nav{
+
+position:fixed;
+
+top:25px;
+
+left:30px;
+
+right:30px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+z-index:500;
+
+pointer-events:none;
+
+}
+
+.nav-btn{
+
+pointer-events:auto;
+
+padding:14px 26px;
+
+border-radius:60px;
+
+border:1px solid rgba(255,255,255,.18);
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(20px);
+
+cursor:pointer;
+
+transition:.35s;
+
+font-weight:700;
+
+color:white;
+
+text-decoration:none;
+
+letter-spacing:1px;
+
+}
+
+.nav-btn:hover{
+
+background:#c7a402;
+
+transform:translateY(-3px);
+
+}
+
+/*==========================
+PROGRESS BAR
+===========================*/
+
+.progress{
+
+position:fixed;
+
+left:50%;
+
+bottom:30px;
+
+transform:translateX(-50%);
+
+width:220px;
+
+height:4px;
+
+background:#222;
+
+border-radius:50px;
+
+overflow:hidden;
+
+z-index:999;
+
+}
+
+.progress span{
+
+display:block;
+
+height:100%;
+
+width:0;
+
+background:linear-gradient(90deg,#597f3a,#c7a402);
+
+}
+
+/*==========================
+WRAPPER
+===========================*/
+
+.wrapper{
+
+height:100vh;
+
+overflow:hidden;
+
+position:relative;
+
+}
+
+.horizontal{
+
+display:flex;
+
+height:100%;
+
+width:max-content;
+
+}
+
+/*==========================
+PANELS
+===========================*/
+
+.panel{
+
+width:100vw;
+
+height:100vh;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:80px;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+/*==========================
+HERO
+===========================*/
+
+.hero{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:70px;
+
+align-items:center;
+
+width:100%;
+
+}
+
+.hero img{
+
+width:100%;
+
+height:78vh;
+
+object-fit:cover;
+
+border-radius:30px;
+
+box-shadow:
+
+0 0 60px rgba(105,0,120,.25);
+
+}
+
+.content{
+
+max-width:560px;
+
+}
+
+.tag{
+
+display:inline-block;
+
+padding:10px 20px;
+
+background:#c7a402;
+
+border-radius:50px;
+
+margin-bottom:30px;
+
+font-size:13px;
+
+font-weight:700;
+
+letter-spacing:2px;
+
+text-transform:uppercase;
+
+}
+
+h1{
+
+font-size:72px;
+
+line-height:1;
+
+font-weight:900;
+
+text-transform:uppercase;
+
+margin-bottom:25px;
+
+}
+
+h2{
+
+font-size:56px;
+
+line-height:1;
+
+font-weight:900;
+
+text-transform:uppercase;
+
+margin-bottom:25px;
+
+}
+
+p{
+
+font-size:18px;
+
+line-height:1.8;
+
+opacity:.8;
+
+margin-bottom:35px;
+
+}
+
+.button{
+
+display:inline-block;
+
+padding:18px 34px;
+
+border-radius:60px;
+
+background:white;
+
+color:black;
+
+font-weight:800;
+
+text-decoration:none;
+
+transition:.35s;
+
+}
+
+.button:hover{
+
+background:#c7a402;
+
+color:white;
+
+transform:translateY(-5px);
+
+}
+
+/*==========================
+IMAGE CARD
+===========================*/
+
+.imageCard{
+
+position:relative;
+
+width:100%;
+
+height:78vh;
+
+border-radius:30px;
+
+overflow:hidden;
+
+}
+
+.imageCard img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:1s;
+
+}
+
+.imageCard:hover img{
+
+transform:scale(1.08);
+
+}
+
+.plus{
+
+position:absolute;
+
+right:25px;
+
+bottom:25px;
+
+width:58px;
+
+height:58px;
+
+border-radius:50%;
+
+background:#c7a402;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:34px;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.plus:hover{
+
+transform:rotate(135deg) scale(1.1);
+
+}
+
+/*==========================
+GRID SECTION
+===========================*/
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+grid-template-rows:repeat(2,1fr);
+
+gap:25px;
+
+width:100%;
+
+height:82vh;
+
+}
+
+.card{
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:25px;
+
+}
+
+.card img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:1s;
+
+}
+
+.card:hover img{
+
+transform:scale(1.1);
+
+}
+
+.card .overlay{
+
+position:absolute;
+
+inset:0;
+
+background:linear-gradient(
+
+transparent,
+
+rgba(0,0,0,.7)
+
+);
+
+display:flex;
+
+align-items:flex-end;
+
+padding:30px;
+
+font-size:24px;
+
+font-weight:700;
+
+}
+
+/*==========================
+SECTION COLORS
+===========================*/
+
+.one{
+
+background:transparent;
+
+}
+
+.two{
+
+background:linear-gradient(90deg,#090909,#111);
+
+}
+
+.three{
+
+background:#050505;
+
+}
+
+.four{
+
+background:#090909;
+
+}
+
+.five{
+
+background:#060606;
+
+}
+
+/*==========================
+HTML
+===========================*/
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<a href="launch.html" class="nav-btn">
+← Back
+</a>
+
+<a href="#" class="nav-btn">
+Pre-Order Now
+</a>
+
+</nav>
+
+<div class="progress">
+<span></span>
+</div>
+
+<div class="wrapper">
+
+<div class="horizontal">
+
+<!-- PANEL 1 -->
+
+<section class="panel one">
+
+<div class="hero">
+
+<div class="content">
+
+<div class="tag">
+Coming 2026
+</div>
+
+<h1>
+ANCIENT EGYPT
+</h1>
+
+<p>
+
+Welcome to the launch of our Ancient Egypt book cover. Explore the beauty of 
+Egyptian history through creative artwork, character design, and a unique visual experience..
+
+</p>
+
+<a href="#" class="button">
+WATCH TRAILER
+</a>
+
+</div>
+
+<div class="imageCard">
+
+<img src="Images/scroll-images/book/book-1.png">
+
+<div class="plus">+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PANEL 2 -->
+
+<section class="panel two">
+
+<div class="hero">
+
+<div class="imageCard">
+
+<img src="Images/scroll-images/book/book-4.jpg">
+
+<div class="plus">+</div>
+
+</div>
+
+<div class="content">
+
+<div class="tag">
+
+Open World
+
+</div>
+
+<h2>
+
+Experience Ancient Egypt
+
+</h2>
+
+<p>
+
+Travel back in time and discover the world of Ancient Egypt. Explore the story of Pharaoh Rameses, admire our creative book cover, and experience a project that combines history, art, and technology.
+
+</p>
+
+<a href="#" class="button">
+
+Explore
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PANEL 3 -->
+
+<section class="panel three">
+
+<div class="gallery">
+
+<div class="card">
+
+<img src="Images/scroll-images/book/book-2.png">
+
+<div class="overlay">
+
+Our Creative
+
+</div>
+
+<div class="plus">
+
++
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="Images/scroll-images/book/book-3.png">
+
+<div class="overlay">
+
+Bringing History
+
+</div>
+
+<div class="plus">
+
++
+
+</div>
+
+</div>
+
+<script>
+/*====================================
+REGISTER GSAP
+=====================================*/
+
+gsap.registerPlugin(ScrollTrigger);
+
+/*====================================
+SELECT ELEMENTS
+=====================================*/
+
+const container = document.querySelector(".horizontal");
+const panels = gsap.utils.toArray(".panel");
+const progress = document.querySelector(".progress span");
+
+/*====================================
+HORIZONTAL SCROLL
+=====================================*/
+
+let totalWidth = () => container.scrollWidth - window.innerWidth;
+
+const horizontalTween = gsap.to(container, {
+    x: () => -totalWidth(),
+    ease: "none",
+
+    scrollTrigger: {
+        trigger: ".wrapper",
+
+        start: "top top",
+
+        end: () => "+=" + totalWidth(),
+
+        scrub: 1,
+
+        pin: true,
+
+        anticipatePin: 1,
+
+        invalidateOnRefresh: true
+    }
+});
+
+/*====================================
+PROGRESS BAR
+=====================================*/
+
+ScrollTrigger.create({
+
+    trigger: ".wrapper",
+
+    start: "top top",
+
+    end: () => "+=" + totalWidth(),
+
+    scrub: true,
+
+    onUpdate: self => {
+
+        gsap.to(progress,{
+
+            width:(self.progress*100)+"%",
+
+            duration:.2,
+
+            overwrite:true
+
+        });
+
+    }
+
+});
+
+/*====================================
+PANEL ANIMATIONS
+=====================================*/
+
+panels.forEach(panel=>{
+
+    const image = panel.querySelector("img");
+    const content = panel.querySelector(".content");
+    const heading = panel.querySelector("h1,h2");
+    const paragraph = panel.querySelector("p");
+    const button = panel.querySelector(".button");
+    const tag = panel.querySelector(".tag");
+
+    if(image){
+
+        gsap.from(image,{
+
+            scale:1.3,
+
+            opacity:0,
+
+            duration:1,
+
+            scrollTrigger:{
+
+                trigger:panel,
+
+                containerAnimation:horizontalTween,
+
+                start:"left center",
+
+                end:"center center",
+
+                scrub:1
+
+            }
+
+        });
+
+    }
+
+    if(content){
+
+        gsap.from(content,{
+
+            x:120,
+
+            opacity:0,
+
+            duration:1,
+
+            scrollTrigger:{
+
+                trigger:panel,
+
+                containerAnimation:horizontalTween,
+
+                start:"left center",
+
+                end:"center center",
+
+                scrub:1
+
+            }
+
+        });
+
+    }
+
+    if(heading){
+
+        gsap.from(heading,{
+
+            y:80,
+
+            opacity:0,
+
+            duration:1,
+
+            scrollTrigger:{
+
+                trigger:panel,
+
+                containerAnimation:horizontalTween,
+
+                start:"left center",
+
+                end:"center center",
+
+                scrub:1
+
+            }
+
+        });
+
+    }
+
+    if(paragraph){
+
+        gsap.from(paragraph,{
+
+            y:50,
+
+            opacity:0,
+
+            duration:1,
+
+            delay:.1,
+
+            scrollTrigger:{
+
+                trigger:panel,
+
+                containerAnimation:horizontalTween,
+
+                start:"left center",
+
+                end:"center center",
+
+                scrub:1
+
+            }
+
+        });
+
+    }
+
+    if(button){
+
+        gsap.from(button,{
+
+            y:50,
+
+            opacity:0,
+
+            duration:1,
+
+            delay:.2,
+
+            scrollTrigger:{
+
+                trigger:panel,
+
+                containerAnimation:horizontalTween,
+
+                start:"left center",
+
+                end:"center center",
+
+                scrub:1
+
+            }
+
+        });
+
+    }
+
+    if(tag){
+
+        gsap.from(tag,{
+
+            x:-60,
+
+            opacity:0,
+
+            duration:1,
+
+            scrollTrigger:{
+
+                trigger:panel,
+
+                containerAnimation:horizontalTween,
+
+                start:"left center",
+
+                end:"center center",
+
+                scrub:1
+
+            }
+
+        });
+
+    }
+
+});
+
+/*====================================
+PLUS BUTTONS
+=====================================*/
+
+document.querySelectorAll(".plus").forEach(btn=>{
+
+    btn.addEventListener("mouseenter",()=>{
+
+        gsap.to(btn,{
+
+            scale:1.15,
+
+            rotation:180,
+
+            duration:.35
+
+        });
+
+    });
+
+    btn.addEventListener("mouseleave",()=>{
+
+        gsap.to(btn,{
+
+            scale:1,
+
+            rotation:0,
+
+            duration:.35
+
+        });
+
+    });
+
+});
+
+/*====================================
+CARD HOVER EFFECT
+=====================================*/
+
+document.querySelectorAll(".card").forEach(card=>{
+
+    card.addEventListener("mousemove",(e)=>{
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = (x / rect.width - 0.5) * 12;
+        const rotateX = (0.5 - y / rect.height) * 12;
+
+        gsap.to(card,{
+            rotationY: rotateY,
+            rotationX: rotateX,
+            transformPerspective:1000,
+            transformOrigin:"center",
+            duration:.3
+        });
+
+    });
+
+    card.addEventListener("mouseleave",()=>{
+
+        gsap.to(card,{
+            rotationX:0,
+            rotationY:0,
+            duration:.5,
+            ease:"power3.out"
+        });
+
+    });
+
+});
+
+/*====================================
+PARALLAX IMAGES
+=====================================*/
+
+gsap.utils.toArray(".imageCard img").forEach(image=>{
+
+    gsap.to(image,{
+
+        yPercent:-15,
+
+        ease:"none",
+
+        scrollTrigger:{
+
+            trigger:image,
+
+            containerAnimation:horizontalTween,
+
+            start:"left right",
+
+            end:"right left",
+
+            scrub:true
+
+        }
+
+    });
+
+});
+
+/*====================================
+FADE GALLERY CARDS
+=====================================*/
+
+gsap.utils.toArray(".card").forEach(card=>{
+
+    gsap.from(card,{
+
+        opacity:0,
+
+        y:100,
+
+        scale:.9,
+
+        duration:1,
+
+        scrollTrigger:{
+
+            trigger:card,
+
+            containerAnimation:horizontalTween,
+
+            start:"left 80%",
+
+            end:"center center",
+
+            scrub:1
+
+        }
+
+    });
+
+});
+
+/*====================================
+REFRESH
+=====================================*/
+
+window.addEventListener("resize",()=>{
+
+    ScrollTrigger.refresh();
+
+});
+</script>
+<script src="main.js"></script>
